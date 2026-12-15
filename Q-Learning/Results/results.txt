@@ -1,0 +1,81 @@
+Q-LEARNING EXPERIMENTAL RESULTS
+Environment: Custom 6x6 GridWorld
+Algorithm: Tabular Q-Learning
+Q-table implementation: PyTorch tensor
+Random seed: 42
+
+IMPORTANT ENVIRONMENT NOTE
+The uploaded notebook implements a custom 6x6 GridWorld environment.
+It does NOT implement Gymnasium MountainCar. The repository documentation
+therefore describes this exact implementation as GridWorld.
+
+MAIN TRAINING CONFIGURATION
+- Training episodes: 2,000
+- Learning rate (alpha): 0.10
+- Discount factor (gamma): 0.95
+- Initial epsilon: 1.00
+- Minimum epsilon: 0.05
+- Epsilon decay: 0.995
+- Training success criterion: first 50-episode window with at least 95% success
+- Q-table dimensions: 36 states x 4 actions
+
+GRIDWORLD CONFIGURATION
+- Grid dimensions: 6 x 6
+- Start state: (0, 0)
+- Goal state: (5, 5)
+- Obstacles: (1,1), (1,3), (2,3), (3,1), (3,4), (4,2)
+- Step reward: -1
+- Wall/obstacle reward: -5
+- Goal reward: +100
+- Maximum steps per episode: 200
+- Actions: Up, Down, Left, Right
+
+MAIN TRAINING RESULTS
+- Average reward over the last 100 episodes: 89.68
+- Success rate over the last 100 episodes: 100.0%
+- Average steps over the last 100 episodes: 10.6
+- First successful episode: 1
+- First stable-success window (50 episodes, >=95% success): episode 6
+- Final epsilon: 0.0500
+
+GREEDY EVALUATION
+- Evaluation episodes: 100
+- Average evaluation reward: 91.00
+- Evaluation success rate: 100.0%
+- Average evaluation steps: 10.0
+- Evaluation policy: deterministic greedy action selection
+- Q-table updates during evaluation: none
+
+RECORDED GREEDY PATH
+(0,0) -> (0,1) -> (0,2) -> (1,2) -> (2,2) -> (3,2)
+-> (3,3) -> (4,3) -> (4,4) -> (5,4) -> (5,5)
+- Path length: 10 steps
+- Goal reached: True
+
+ALPHA COMPARISON
+All runs use gamma=0.90 and 1,500 training episodes.
+alpha | Train avg. reward (last 100) | Train success | Train avg. steps | First success | Eval reward | Eval success | Eval steps
+0.01  | 89.86                         | 100.0%        | 10.5             | 1             | 91.00       | 100.0%       | 10.0
+0.10  | 89.55                         | 100.0%        | 10.4             | 1             | 91.00       | 100.0%       | 10.0
+0.50  | 89.56                         | 100.0%        | 10.5             | 1             | 91.00       | 100.0%       | 10.0
+
+GAMMA COMPARISON
+All runs use alpha=0.10 and 1,500 training episodes.
+gamma | Train avg. reward (last 100) | Train success | Train avg. steps | First success | Eval reward | Eval success | Eval steps
+0.50  | 89.35                         | 100.0%        | 10.5             | 1             | 91.00       | 100.0%       | 10.0
+0.90  | 89.55                         | 100.0%        | 10.4             | 1             | 91.00       | 100.0%       | 10.0
+0.99  | 89.70                         | 100.0%        | 10.4             | 1             | 91.00       | 100.0%       | 10.0
+
+EXPLORATION STRATEGY COMPARISON
+All runs use alpha=0.10, gamma=0.90 and 1,500 training episodes.
+Strategy              | Train avg. reward (last 100) | Train success | Train avg. steps | First success | Eval reward | Eval success | Eval steps
+epsilon=0.05 constant | 89.82                         | 100.0%        | 10.5             | 1             | 91.00       | 100.0%       | 10.0
+epsilon=0.30 constant | 80.92                         | 100.0%        | 13.8             | 1             | 91.00       | 100.0%       | 10.0
+epsilon 1.0 to 0.05   | 89.55                         | 100.0%        | 10.4             | 1             | 91.00       | 100.0%       | 10.0
+
+NOTES
+- The results above are transcribed from saved outputs in the submitted notebook.
+- They are not claimed to be results from a new execution in this session.
+- The GIF is a visualization generated from the recorded greedy path. The original
+  notebook contains the path and a static path visualization; it does not contain
+  a pre-existing animated GIF.
