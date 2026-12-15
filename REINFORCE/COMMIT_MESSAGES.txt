@@ -1,0 +1,45 @@
+Suggested GitHub commit titles — REINFORCE
+
+README.md
+Document REINFORCE implementation and experimental results
+
+requirements.txt
+Add REINFORCE project dependencies
+
+.gitignore
+Add Python and notebook ignore rules
+
+Code/reinforce_cartpole.py
+Add standalone REINFORCE training and evaluation script
+
+Code/reinforce_cartpole.ipynb
+Add original REINFORCE Jupyter notebook
+
+Code/reinforce_full_code.txt
+Add complete REINFORCE source code in text format
+
+Results/results.txt
+Document REINFORCE training and evaluation metrics
+
+Results/reinforce_training_curve.png
+Add REINFORCE training reward curve
+
+Results/plot_reward_spread.png
+Add rolling reward mean and spread visualization
+
+Results/plot_loss.png
+Add policy loss visualization
+
+Results/plot_trajectory.png
+Add CartPole trajectory visualization
+
+Results/plot_policy_map.png
+Add learned policy probability map
+
+Runtime output (after running the notebook or script)
+reinforce_cartpole.gif
+Add trained CartPole agent demonstration
+
+Runtime output (after running the notebook or script)
+reinforce_cartpole_model.pth
+Save trained REINFORCE policy checkpoint
