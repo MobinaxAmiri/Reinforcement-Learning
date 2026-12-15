@@ -1,0 +1,55 @@
+ACTOR-CRITIC — CARTPOLE-V1
+==========================
+
+Source: saved outputs in the uploaded Jupyter notebook.
+The figures below are copied from that notebook; no new training run was performed
+when preparing this repository package.
+
+TRAINING
+--------
+Environment: CartPole-v1
+Algorithm: Actor-Critic with separate Actor and Critic networks
+Training seed: 42
+Solving criterion: mean reward >= 475 over the most recent 100 episodes
+Solved at episode: 814
+Rolling average reward at termination: 475.95
+
+EVALUATION
+----------
+Policy: greedy action selection (argmax over Actor logits)
+Evaluation episodes: 20
+Mean reward: 494.35
+Standard deviation: 24.63
+
+RECORDED VISUAL DEMONSTRATION
+-----------------------------
+Environment: CartPole-v1
+Policy: greedy
+Episode reward: 500.0
+Number of GIF frames: 126
+
+MAIN CONFIGURATION
+------------------
+Discount factor (gamma): 0.99
+Actor learning rate: 0.001
+Critic learning rate: 0.001
+Hidden units per network: 128
+Maximum steps per episode: 500
+Solving window: 100 episodes
+Critic loss: Huber loss (reduction='sum')
+Gradient clipping: max norm 1.0 for Actor and Critic
+Device reported by notebook: CPU
+
+RECORDED SOFTWARE VERSIONS
+--------------------------
+NumPy: 1.26.4
+PyTorch: 2.14.1+cpu
+Gymnasium version and Python version were not printed in the saved notebook output.
+
+INTERPRETATION
+--------------
+The training run met its specified solving criterion at episode 814. The separate
+20-episode greedy evaluation achieved a mean reward of 494.35 with a standard
+deviation of 24.63. The recorded GIF shows one 500-reward episode. These figures
+refer to the saved run in the uploaded notebook and are not claims of multi-seed
+benchmark performance.
