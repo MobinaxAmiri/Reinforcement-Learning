@@ -1,0 +1,68 @@
+REINFORCE on CartPole-v1
+========================
+
+Experiment source
+-----------------
+Original source: reinforce catrpole code(2).ipynb
+Algorithm: REINFORCE (Monte Carlo policy-gradient method)
+Environment: CartPole-v1 (Gymnasium)
+Framework: PyTorch
+Device recorded in notebook: CPU
+Random seed: 42
+
+Training configuration
+----------------------
+Maximum training episodes: 1,200
+Reward threshold: 475.0
+Rolling window for the stopping criterion: 100 episodes
+Policy network: 4 input features -> 128 hidden units (ReLU) -> 2 action logits
+Optimizer: Adam
+Learning rate: 0.001
+Discount factor (gamma): 0.99
+Gradient clipping: max norm 1.0
+Action selection during training: sampling from a Categorical distribution
+Return calculation: discounted Monte Carlo returns, normalized when an episode
+contains more than one return
+
+Training results
+----------------
+Training reached the maximum of 1,200 episodes.
+The stopping condition (rolling average reward >= 475 over 100 episodes)
+was NOT met during this run.
+Last reported 100-episode average reward (episode 1,200): 450.2
+
+Independent evaluation
+----------------------
+Evaluation episodes: 20
+Evaluation action selection: greedy (argmax over policy logits)
+Mean reward: 500.00
+Standard deviation: 0.00
+
+Interpretation
+--------------
+The independent greedy evaluation achieved the maximum CartPole-v1 episode
+reward in all 20 recorded evaluation episodes. This result should be reported
+separately from the training stopping condition: the training run did not meet
+its 475-point rolling-average criterion before reaching 1,200 episodes.
+
+Figures included
+----------------
+- reinforce_training_curve.png
+- plot_reward_spread.png
+- plot_loss.png
+- plot_trajectory.png
+- plot_policy_map.png
+
+Runtime artifacts
+-----------------
+The notebook output reports that the trained policy checkpoint
+(reinforce_cartpole_model.pth) and an agent demonstration GIF
+(reinforce_cartpole.gif) were saved during the original execution. Those
+binary files were not embedded in the uploaded notebook, so they are not
+included in this package. The standalone script and notebook contain code to
+generate them when the experiment is run again.
+
+Important
+---------
+The metrics above are copied from the saved outputs of the supplied notebook.
+The experiment was not rerun while preparing this package.
