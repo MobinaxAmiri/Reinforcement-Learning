@@ -1,0 +1,5 @@
+numpy<2.0
+torch
+gymnasium[classic-control]
+matplotlib
+pillow
